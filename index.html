@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>To-Do List</title>
+  <style>
+    body { font-family: Arial; background: #f2f2f2; padding: 30px; }
+    h1 { text-align: center; }
+    #todo-container { max-width: 400px; margin: auto; }
+    input, button { padding: 10px; margin: 5px; }
+    ul { list-style: none; padding: 0; }
+    li { background: #fff; margin: 5px 0; padding: 10px; border-radius: 5px; }
+  </style>
+</head>
+<body>
+  <h1>My To-Do List</h1>
+  <div id="todo-container">
+    <input type="text" id="task" placeholder="Enter task">
+    <button onclick="addTask()">Add</button>
+    <ul id="list"></ul>
+  </div>
+
+  <script>
+    function addTask() {
+      let task = document.getElementById("task").value;
+      if (task) {
+        let li = document.createElement("li");
+        li.textContent = task;
+        document.getElementById("list").appendChild(li);
+        document.getElementById("task").value = "";
+      }
+    }
+  </script>
+</body>
+</html>
